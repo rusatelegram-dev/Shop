@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinterRusia | Premium Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --bg-body: #05010d;
+            --bg-card: rgba(22, 8, 47, 0.7);
+            --accent: #9d4edd;
+            --accent-hover: #c77dff;
+            --text-main: #ffffff;
+            --text-sec: #d1d1d1;
+            --border: rgba(157, 78, 221, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+        
+        /* Header с анимацией */
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            animation: fadeInDown 1.2s;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--accent-hover), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(157, 78, 221, 0.5));
+            margin-bottom: 10px;
+        }
+
+        .subtitle { font-size: 1.1rem; color: var(--text-sec); opacity: 0.8; }
+
+        /* Секция "Обо мне" */
+        .intro-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 800px;
+            animation: fadeInUp 1.5s;
+        }
+
+        /* Сетка услуг */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card.visible { opacity: 1; transform: translateY(0); }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-hover);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.3);
+        }
+
+        .card-img { width: 100%; height: 220px; object-fit: cover; transition: 0.5s; }
+        .card:hover .card-img { filter: brightness(1.1); }
+
+        .card-body { padding: 25px; }
+        .card-title { font-size: 1.5rem; color: var(--accent-hover); margin-bottom: 12px; }
+        .card-price { font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; display: block; }
+        .card-desc { color: var(--text-sec); font-size: 0.95rem; margin-bottom: 20px; min-height: 60px; }
+
+        /* Форма */
+        .booking-section {
+            background: rgba(15, 5, 35, 0.8);
+            border: 1px solid var(--accent);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 100px auto;
+            max-width: 650px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-hover);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            background: linear-gradient(45deg, #7b2cbf, #9d4edd);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px var(--accent);
+            filter: brightness(1.2);
+        }
+
+        /* Анимации появления через JS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="animate__animated animate__zoomIn">Winter Rusia</h1>
+            <p class="subtitle animate__animated animate__fadeIn animate__delay-1s">Премиальный визуальный контент для вашего бренда</p>
+        </header>
+
+        <div class="intro-box">
+            <h2 style="margin-bottom: 15px;">Качество выше ожиданий</h2>
+            <p>Я создаю не просто картинки, а инструменты для вашего роста. Каждая деталь прорабатывается вручную, чтобы ваш проект выглядел на миллион. <br><br> 
+            <span style="color: var(--accent-hover);">● Быстрые сроки ● 100% уникальность ● Поддержка 24/7</span></p>
+        </div>
+
+        <h2 style="text-align: center; font-size: 2.2rem; margin: 80px 0 30px;">💎 Прайс-лист</h2>
+        
+        <div id="services-container" class="services-grid">
+            </div>
+
+        <div class="booking-section">
+            <h2>✨ Начать проект</h2>
+            <p style="margin-bottom: 25px; color: var(--text-sec);">Заполните форму, и я свяжусь с вами в течение часа</p>
+            
+            <form id="orderForm">
+                <select id="serviceSelect" required>
+                    <option value="" disabled selected>Какая услуга вас интересует?</option>
+                </select>
+                <input type="text" id="username" placeholder="Ваш Telegram ник" required>
+                <button type="submit">Забронировать место</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script type="module">
+        // --- 1. ТЕЛЕГРАМ (ВСТАВЬ СВОИ ДАННЫЕ) ---
+        const TG_BOT_TOKEN = "8223579075:AAENijiHcGYD883HfcuJi9MWbuwKYHr5i2g"; 
+        const TG_CHAT_ID = "8000278816";
+
+        // --- 2. FIREBASE (ВСТАВЬ СВОИ ДАННЫЕ) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFTrRPosZupPiBYr_FXTpMhzFZjTNWmcA",
+            authDomain: "winterrusia.firebaseapp.com",
+            projectId: "winterrusia",
+            storageBucket: "winterrusia.firebasestorage.app",
+            messagingSenderId: "722297279202",
+            appId: ":722297279202:web:abf2f2c41c2d6b16ca04bb"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- НАСТРОЙКА ЧАСТИЦ (ФОН) ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#9d4edd" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#9d4edd", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } } }
+            }
+        });
+
+        // --- ЗАГРУЗКА И АНИМАЦИЯ КАРТОЧЕК ---
+        const container = document.getElementById('services-container');
+        const select = document.getElementById('serviceSelect');
+
+        onSnapshot(collection(db, "services"), (snapshot) => {
+            container.innerHTML = "";
+            let delay = 0;
+            
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                
+                // Карточка
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animation = `fadeInUp 0.8s forwards ${delay}s`;
+                delay += 0.2; // Задержка для каждой следующей карточки
+                
+                card.innerHTML = `
+                    ${data.image ? `<img src="${data.image}" class="card-img">` : ''}
+                    <div class="card-body">
+                        <h3 class="card-title">${data.title}</h3>
+                        <span class="card-price">${data.price}</span>
+                        <p class="card-desc">${data.desc}</p>
+                        ${data.cond ? `<div style="font-size:0.8rem; color:#777">※ ${data.cond}</div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+                card.classList.add('visible');
+
+                // Опция в селект
+                const opt = document.createElement('option');
+                opt.value = data.title;
+                opt.textContent = data.title;
+                select.appendChild(opt);
+            });
+        });
+
+        // --- ОТПРАВКА ЗАЯВКИ ---
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const service = document.getElementById('serviceSelect').value;
+            const user = document.getElementById('username').value;
+
+            btn.textContent = "Отправляем энергию...";
+            
+            const text = `🚀 <b>Новый заказ!</b>\n\n👤 Клиент: @${user}\n💎 Услуга: ${service}`;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text, parse_mode: 'HTML' })
+                });
+                alert("Успешно! Я свяжусь с вами в ближайшее время.");
+                e.target.reset();
+            } catch {
+                alert("Ошибка. Попробуйте еще раз.");
+            } finally {
+                btn.textContent = "Забронировать место";
+            }
+        });
+    </script>
+</body>
+</html>
